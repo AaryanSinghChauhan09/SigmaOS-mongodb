@@ -1,0 +1,18 @@
+[package]
+name = "sigmaos-mongodb"
+version = "0.1.0"
+edition = "2021"
+authors = ["SigmaOS Project"]
+description = "MongoDB URI builder and validator in Rust"
+license = "GPL-3.0-or-later"
+readme = "README.md"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+clap = { version = "4.6", features = ["derive"] }
+
+[lib]
+name = "sigmaos_mongodb"
+path = "src/lib.rs"

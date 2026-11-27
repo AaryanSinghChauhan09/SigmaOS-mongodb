@@ -1,0 +1,6 @@
+[component]
+name = "SigmaOS-mongodb"
+description = "MongoDB URI builder and validator in Rust"
+category = "data-science"
+license = "GPL-3.0-or-later"
+language = "rust"
