@@ -16,3 +16,7 @@ clap = { version = "4.6", features = ["derive"] }
 [lib]
 name = "sigmaos_mongodb"
 path = "src/lib.rs"
+
+[[bin]]
+name = "sigmaos-mongodb"
+path = "src/main.rs"

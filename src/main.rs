@@ -1,34 +1,57 @@
-use clap::{Parser, Subcommand};
-use sigmaos_mongodb::MongoConfig;
-use std::process;
+#![forbid(unsafe_code)]
+//! sigmaos-mongodb — MongoDB for SigmaOS.
 
-#[derive(Parser)]
-#[command(name = "sigmaos-mongodb", about = "MongoDB URI builder and validator")]
-struct Cli {
-    #[command(subcommand)]
-    command: Commands,
+use std::env;
+use std::path::PathBuf;
+use std::process::{exit, Command};
+
+const CANDIDATES: &[&str] = &["mongod"];
+
+fn which(prog: &str) -> Option<PathBuf> {
+    for dir in env::split_paths(&env::var_os("PATH")?) {
+        let cand = dir.join(prog);
+        if cand.is_file() { return Some(cand); }
+    }
+    None
 }
 
-#[derive(Subcommand)]
-enum Commands {
-    /// Build a MongoDB URI
-    Uri {
-        #[arg(default_value = "localhost")]
-        host: String,
-        #[arg(default_value_t = 27017)]
-        port: u16,
-    },
+fn pick() -> Option<PathBuf> { CANDIDATES.iter().find_map(|c| which(c)) }
+
+fn usage() -> ! {
+    eprintln!("usage: sigmaos-mongodb <command> [args]");
+    eprintln!("commands:");
+    eprintln!("  list      candidate applications and install status");
+    eprintln!("  launch    launch first available app (args after -- pass through)");
+    eprintln!("  status    detection status");
+    exit(2);
 }
 
 fn main() {
-    let cli = Cli::parse();
-    match cli.command {
-        Commands::Uri { host, port } => {
-            let cfg = MongoConfig::new(host, port).unwrap_or_else(|e| {
-                eprintln!("Error: {}", e);
-                process::exit(1);
-            });
-            println!("{}", cfg.to_uri());
+    let args: Vec<String> = env::args().skip(1).collect();
+    if args.is_empty() { usage(); }
+    match args[0].as_str() {
+        "list" => {
+            for c in CANDIDATES {
+                match which(c) {
+                    Some(p) => println!("  = {c} ({})", p.display()),
+                    None => println!("  - {c}"),
+                }
+            }
         }
+        "status" => match pick() {
+            Some(p) => println!("sigmaos-mongodb: ready — {}", p.display()),
+            None => { eprintln!("sigmaos-mongodb: no backing application found; install one of: {}", CANDIDATES.join(", ")); exit(1); }
+        },
+        "launch" => {
+            let rest: Vec<String> = args.iter().skip_while(|a| a.as_str() != "--").skip(1).cloned().collect();
+            match pick() {
+                Some(p) => match Command::new(&p).args(&rest).status() {
+                    Ok(s) => exit(s.code().unwrap_or(1)),
+                    Err(e) => { eprintln!("sigmaos-mongodb: failed to launch {}: {e}", p.display()); exit(1); }
+                },
+                None => { eprintln!("sigmaos-mongodb: no backing application found"); exit(1); }
+            }
+        }
+        other => { eprintln!("sigmaos-mongodb: unknown command: {other}"); usage(); }
     }
 }
