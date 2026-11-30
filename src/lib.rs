@@ -156,4 +156,118 @@ mod tests {
         assert!(uri.contains("node1.internal:27017,node2.internal:27017"));
         assert!(uri.contains("replicaSet=rs0"));
     }
+
+    #[test]
+    fn test_invalid_port_zero() {
+        // Arrange / Act
+        let result = MongoConfig::new("host", 0);
+
+        // Assert
+        assert_eq!(result, Err(MongoError::InvalidPort(0)));
+    }
+
+    #[test]
+    fn test_add_host_empty_rejected() {
+        // Arrange
+        let mut cfg = MongoConfig::new("host1", 27017).unwrap();
+
+        // Act
+        let result = cfg.add_host("  ", 27017);
+
+        // Assert
+        assert_eq!(result, Err(MongoError::EmptyHost));
+    }
+
+    #[test]
+    fn test_add_host_invalid_port() {
+        // Arrange
+        let mut cfg = MongoConfig::new("host1", 27017).unwrap();
+
+        // Act
+        let result = cfg.add_host("host2", 0);
+
+        // Assert
+        assert_eq!(result, Err(MongoError::InvalidPort(0)));
+    }
+
+    #[test]
+    fn test_auth_mechanism_from_str() {
+        // Arrange / Act / Assert
+        assert_eq!(AuthMechanism::from_str("SCRAM-SHA-256"), Ok(AuthMechanism::ScramSha256));
+        assert_eq!(AuthMechanism::from_str("SCRAM-SHA-1"), Ok(AuthMechanism::ScramSha1));
+        assert_eq!(AuthMechanism::from_str("NONE"), Ok(AuthMechanism::None));
+        assert_eq!(AuthMechanism::from_str(""), Ok(AuthMechanism::None));
+    }
+
+    #[test]
+    fn test_auth_mechanism_invalid() {
+        // Arrange / Act
+        let result = AuthMechanism::from_str("INVALID");
+
+        // Assert
+        assert_eq!(result, Err(MongoError::InvalidAuthMechanism("INVALID".to_string())));
+    }
+
+    #[test]
+    fn test_auth_mechanism_as_str() {
+        // Arrange / Act / Assert
+        assert_eq!(AuthMechanism::ScramSha256.as_str(), "SCRAM-SHA-256");
+        assert_eq!(AuthMechanism::ScramSha1.as_str(), "SCRAM-SHA-1");
+        assert_eq!(AuthMechanism::None.as_str(), "");
+    }
+
+    #[test]
+    fn test_uri_with_database() {
+        // Arrange
+        let mut cfg = MongoConfig::new("host", 27017).unwrap();
+        cfg.database = Some("mydb".to_string());
+
+        // Act
+        let uri = cfg.to_uri();
+
+        // Assert
+        assert!(uri.contains("/mydb"));
+    }
+
+    #[test]
+    fn test_uri_with_tls() {
+        // Arrange
+        let mut cfg = MongoConfig::new("host", 27017).unwrap();
+        cfg.tls_enabled = true;
+
+        // Act
+        let uri = cfg.to_uri();
+
+        // Assert
+        assert!(uri.contains("tls=true"));
+    }
+
+    #[test]
+    fn test_uri_with_auth_mechanism_none() {
+        // Arrange
+        let mut cfg = MongoConfig::new("host", 27017).unwrap();
+        cfg.auth_mechanism = AuthMechanism::None;
+
+        // Act
+        let uri = cfg.to_uri();
+
+        // Assert
+        assert!(!uri.contains("authMechanism"));
+    }
+
+    #[test]
+    fn test_multiple_hosts() {
+        // Arrange
+        let mut cfg = MongoConfig::new("host1", 27017).unwrap();
+        cfg.add_host("host2", 27018).unwrap();
+        cfg.add_host("host3", 27019).unwrap();
+
+        // Act
+        let uri = cfg.to_uri();
+
+        // Assert
+        assert!(uri.contains("host1:27017"));
+        assert!(uri.contains("host2:27018"));
+        assert!(uri.contains("host3:27019"));
+    }
 }
