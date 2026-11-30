@@ -92,7 +92,9 @@ impl MongoConfig {
             String::new()
         };
 
-        let host_list: Vec<String> = self.hosts.iter()
+        let host_list: Vec<String> = self
+            .hosts
+            .iter()
             .map(|(h, p)| format!("{}:{}", h, p))
             .collect();
 
@@ -110,8 +112,22 @@ impl MongoConfig {
             params.push(format!("authMechanism={}", auth_str));
         }
 
-        let query = if params.is_empty() { String::new() } else { format!("?{}", params.join("&")) };
-        format!("mongodb://{}{}{}{}",creds, host_list.join(","), if db.is_empty() { "".to_string() } else { format!("/{}", db) }, query)
+        let query = if params.is_empty() {
+            String::new()
+        } else {
+            format!("?{}", params.join("&"))
+        };
+        format!(
+            "mongodb://{}{}{}{}",
+            creds,
+            host_list.join(","),
+            if db.is_empty() {
+                "".to_string()
+            } else {
+                format!("/{}", db)
+            },
+            query
+        )
     }
 }
 
@@ -193,8 +209,14 @@ mod tests {
     #[test]
     fn test_auth_mechanism_from_str() {
         // Arrange / Act / Assert
-        assert_eq!(AuthMechanism::from_str("SCRAM-SHA-256"), Ok(AuthMechanism::ScramSha256));
-        assert_eq!(AuthMechanism::from_str("SCRAM-SHA-1"), Ok(AuthMechanism::ScramSha1));
+        assert_eq!(
+            AuthMechanism::from_str("SCRAM-SHA-256"),
+            Ok(AuthMechanism::ScramSha256)
+        );
+        assert_eq!(
+            AuthMechanism::from_str("SCRAM-SHA-1"),
+            Ok(AuthMechanism::ScramSha1)
+        );
         assert_eq!(AuthMechanism::from_str("NONE"), Ok(AuthMechanism::None));
         assert_eq!(AuthMechanism::from_str(""), Ok(AuthMechanism::None));
     }
@@ -205,7 +227,10 @@ mod tests {
         let result = AuthMechanism::from_str("INVALID");
 
         // Assert
-        assert_eq!(result, Err(MongoError::InvalidAuthMechanism("INVALID".to_string())));
+        assert_eq!(
+            result,
+            Err(MongoError::InvalidAuthMechanism("INVALID".to_string()))
+        );
     }
 
     #[test]
