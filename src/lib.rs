@@ -23,7 +23,7 @@ pub enum AuthMechanism {
 }
 
 impl AuthMechanism {
-    pub fn from_str(s: &str) -> Result<Self, MongoError> {
+    pub fn parse(s: &str) -> Result<Self, MongoError> {
         match s {
             "SCRAM-SHA-256" => Ok(Self::ScramSha256),
             "SCRAM-SHA-1" => Ok(Self::ScramSha1),
@@ -210,21 +210,21 @@ mod tests {
     fn test_auth_mechanism_from_str() {
         // Arrange / Act / Assert
         assert_eq!(
-            AuthMechanism::from_str("SCRAM-SHA-256"),
+            AuthMechanism::parse("SCRAM-SHA-256"),
             Ok(AuthMechanism::ScramSha256)
         );
         assert_eq!(
-            AuthMechanism::from_str("SCRAM-SHA-1"),
+            AuthMechanism::parse("SCRAM-SHA-1"),
             Ok(AuthMechanism::ScramSha1)
         );
-        assert_eq!(AuthMechanism::from_str("NONE"), Ok(AuthMechanism::None));
-        assert_eq!(AuthMechanism::from_str(""), Ok(AuthMechanism::None));
+        assert_eq!(AuthMechanism::parse("NONE"), Ok(AuthMechanism::None));
+        assert_eq!(AuthMechanism::parse(""), Ok(AuthMechanism::None));
     }
 
     #[test]
     fn test_auth_mechanism_invalid() {
         // Arrange / Act
-        let result = AuthMechanism::from_str("INVALID");
+        let result = AuthMechanism::parse("INVALID");
 
         // Assert
         assert_eq!(
