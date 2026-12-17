@@ -16,3 +16,7 @@ MongoDB URI builder and validator in Rust.
 
 ## Testing
 Run: cargo test
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-mongodb-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
