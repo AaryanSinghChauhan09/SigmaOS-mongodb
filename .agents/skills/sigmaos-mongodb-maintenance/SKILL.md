@@ -1,6 +1,6 @@
 ---
 name: sigmaos-mongodb-maintenance
-description: Maintain SigmaOS-mongodb (system): MongoDB URI builder and validator in Rust
+description: "Maintain SigmaOS-mongodb (system): MongoDB URI builder and validator in Rust"
 ---
 
 # SigmaOS-mongodb Maintenance & Parity Skill
