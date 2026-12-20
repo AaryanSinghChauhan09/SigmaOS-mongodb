@@ -16,8 +16,8 @@ GPL-3.0-or-later
 
 Related SigmaOS **data-science** repositories:
 
-- [SigmaOS-airbyte](../SigmaOS-airbyte/README.md) — Airbyte ELT connector management for SigmaOS
-- [SigmaOS-bigquery](../SigmaOS-bigquery/README.md) — BigQuery serverless data warehouse client for SigmaOS
-- [SigmaOS-databricks](../SigmaOS-databricks/README.md) — Databricks lakehouse workspace and job integration for SigmaOS
-- [SigmaOS-dbeaver](../SigmaOS-dbeaver/README.md) — DBeaver connection config reader and writer in Rust
-- [SigmaOS-fivetran](../SigmaOS-fivetran/README.md) — Fivetran automated data pipeline connector for SigmaOS
+- [SigmaOS-airbyte](https://github.com/AaryanSinghChauhan09/SigmaOS-airbyte) — Airbyte ELT connector management for SigmaOS
+- [SigmaOS-bigquery](https://github.com/AaryanSinghChauhan09/SigmaOS-bigquery) — BigQuery serverless data warehouse client for SigmaOS
+- [SigmaOS-databricks](https://github.com/AaryanSinghChauhan09/SigmaOS-databricks) — Databricks lakehouse workspace and job integration for SigmaOS
+- [SigmaOS-dbeaver](https://github.com/AaryanSinghChauhan09/SigmaOS-dbeaver) — DBeaver connection config reader and writer in Rust
+- [SigmaOS-fivetran](https://github.com/AaryanSinghChauhan09/SigmaOS-fivetran) — Fivetran automated data pipeline connector for SigmaOS
