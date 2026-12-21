@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-mongodb
 - **Description:** MongoDB URI builder and validator in Rust
-- **Implementation:** Rust crate — 2 source file(s), ~381 LOC
+- **Implementation:** Rust — 2 source file(s), ~381 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs(readme): regenerate from component state + real CLI usage (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
