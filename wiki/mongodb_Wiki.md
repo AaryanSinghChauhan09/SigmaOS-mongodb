@@ -6,7 +6,7 @@ MongoDB URI builder and validator in Rust
 
 SigmaOS-mongodb is a SigmaOS component. **Language:** rust · **Category:** data-science
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-mongodb`
 
 **Depends on:** (none)
 

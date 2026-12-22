@@ -5,5 +5,9 @@ category = "data-science"
 license = "GPL-3.0-or-later"
 language = "rust"
 
+[contract]
+provides = ["sigmaos-mongodb"]
+depends_on = []
+
 [maturity]
 status = "implemented"
