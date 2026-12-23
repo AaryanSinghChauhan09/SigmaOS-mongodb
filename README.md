@@ -1,9 +1,9 @@
 # SigmaOS-mongodb
 
 - **Description:** MongoDB URI builder and validator in Rust
-- **Language:** rust · **Maturity:** implemented
+- **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~381 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-mongodb`
 
 ## CLI
