@@ -10,4 +10,4 @@ provides = ["sigmaos-mongodb"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
