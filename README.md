@@ -4,6 +4,7 @@
 - **Language:** rust · **Maturity:** implemented
 - **Implementation:** Rust crate — 2 source file(s), ~381 non-empty LOC
 - **Tests:** none detected
+- **Provides:** `sigmaos-mongodb`
 
 ## CLI
 
